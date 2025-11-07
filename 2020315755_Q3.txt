@@ -1,0 +1,47 @@
+def isPrime(n):
+    if n < 2:
+        return False
+
+    if n == 2:
+        return True
+    if n  % 2 == 0:
+        return False
+
+    i = 3
+    while i * i <= n:
+        if n % i == 0:
+            return False
+        i += 2
+
+    return True
+
+def find_prime(n):
+    if n <= 0:
+        return
+
+    cnt = 0
+    num = 1
+
+    while cnt < n:
+        num += 1
+
+        if isPrime(num):
+            cnt += 1
+
+    return num
+
+user_input = input("What is the prime number at rank: ")
+
+try:
+    n = int(user_input)
+        
+    if n <= 0:
+        print("Please enter a positive rank")
+        
+            
+    else:
+        result = find_prime(n) 
+        print(f"The prime number is {result}")
+        
+except ValueError:
+    print("Invalid input. Please enter a positive integer rank")

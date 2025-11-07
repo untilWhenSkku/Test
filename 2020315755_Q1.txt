@@ -1,0 +1,30 @@
+import random
+
+COUNT = 200
+random_numbers = []
+counters = [0, 0, 0, 0, 0]
+
+for _ in range(COUNT):
+    temp = random.randint(1, 100)
+    random_numbers.append(temp)
+
+    idx = (temp-1) // 20
+    counters[idx] += 1
+
+random_numbers.sort()
+
+for i in range(COUNT):
+    print(f"{random_numbers[i]:>4}", end="")
+    if (i + 1) % 20 == 0:
+        print()
+        
+print("-" * 50)
+
+ranges = ["1 - 20", "21 - 40", "41 - 60", "61 - 80", "81 - 100"]
+
+for i in range(5):
+    str = ranges[i]
+    temp = counters[i]
+
+    star = '*' * temp
+    print(f"{str}: {star} {temp}")
